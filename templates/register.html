@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Register - Face Attendance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Enrollment</span>
+  <h1>Register a person</h1>
+  <p>Capture one clear, front-facing photo, then attach a name (and optional ID).</p>
+</div>
+
+<div class="scanner-wrap">
+  <div class="viewfinder corner-frame armed" id="frame">
+    <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+  </div>
+
+  <div class="status-line neutral" id="status">Starting camera&hellip;</div>
+
+  <button class="btn btn-ghost" id="captureBtn" disabled>Capture Photo</button>
+
+  <div class="card form-card">
+    <div class="field">
+      <label for="nameInput">Name</label>
+      <input type="text" id="nameInput" placeholder="e.g. Priya Ramesh" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="idInput">ID (optional)</label>
+      <input type="text" id="idInput" placeholder="e.g. employee or roll number" autocomplete="off">
+    </div>
+    <button class="btn btn-primary" id="registerBtn" style="width:100%;" disabled>Register</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/webcam.js') }}"></script>
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}People - Face Attendance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Gallery</span>
+  <h1>Enrolled people</h1>
+  <p>{{ people|length }} {{ 'person' if people|length == 1 else 'people' }} enrolled.</p>
+</div>
+
+<div class="card" style="padding:0; overflow:hidden;">
+  {% if people %}
+  <table id="peopleTable">
+    <thead>
+      <tr><th>Name</th><th>ID</th><th>Enrolled</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for person in people %}
+      <tr data-id="{{ person.id }}">
+        <td>{{ person.name }}</td>
+        <td class="mono">{{ person.external_id or '\u2014' }}</td>
+        <td class="mono">{{ person.created_at.strftime('%Y-%m-%d') }}</td>
+        <td style="text-align:right;">
+          <button class="btn btn-danger delete-btn" data-id="{{ person.id }}" data-name="{{ person.name }}">Remove</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">Nobody enrolled yet. <a href="{{ url_for('register_page') }}">Register the first person &rarr;</a></div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll(".delete-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const id = btn.dataset.id;
+    if (!confirm(`Remove ${btn.dataset.name}? This also deletes their attendance history.`)) return;
+    btn.disabled = true;
+    try {
+      const resp = await fetch(`/api/people/${id}`, { method: "DELETE" });
+      const data = await resp.json();
+      if (data.success) {
+        document.querySelector(`tr[data-id="${id}"]`).remove();
+      } else {
+        alert(data.message || "Could not remove that person.");
+        btn.disabled = false;
+      }
+    } catch (err) {
+      alert("Network error \u2014 is the server running?");
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+{% endblock %}

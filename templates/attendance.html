@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Logs - Face Attendance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Records</span>
+  <h1>Attendance logs</h1>
+  <p>Everyone who checked in on the selected day, most recent first.</p>
+</div>
+
+<div class="toolbar">
+  <form method="get" style="display:flex; gap:10px; align-items:center;">
+    <input type="date" name="date" value="{{ selected_date }}" onchange="this.form.submit()">
+  </form>
+  <a class="btn btn-ghost" href="{{ url_for('export_attendance', date=selected_date) }}">Export CSV</a>
+</div>
+
+<div class="card" style="padding:0; overflow:hidden;">
+  {% if logs %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>ID</th><th>Time</th><th>Confidence</th></tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td>{{ log.person.name }}</td>
+        <td class="mono">{{ log.person.external_id or '\u2014' }}</td>
+        <td class="mono">{{ log.timestamp.strftime('%H:%M:%S') }}</td>
+        <td><span class="badge">{{ '%.0f' % (log.similarity_score * 100) }}%</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No check-ins recorded for {{ selected_date }}.</div>
+  {% endif %}
+</div>
+{% endblock %}

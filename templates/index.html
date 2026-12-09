@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Face Attendance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Overview</span>
+  <h1>Dashboard</h1>
+  <p>A quick read on who's enrolled and who's shown up today.</p>
+</div>
+
+<div class="stat-grid">
+  <div class="card stat-card">
+    <div class="stat-num mono">{{ total_people }}</div>
+    <div class="stat-label">People enrolled</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-num mono">{{ today_count }}</div>
+    <div class="stat-label">Checked in today</div>
+  </div>
+</div>
+
+<div class="action-grid">
+  <a href="{{ url_for('checkin_page') }}" class="card action-card corner-frame">
+    <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+    <span class="eyebrow">01</span>
+    <h3>Check In</h3>
+    <p>Scan a face against the enrolled gallery and mark today's attendance.</p>
+  </a>
+  <a href="{{ url_for('register_page') }}" class="card action-card corner-frame">
+    <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+    <span class="eyebrow">02</span>
+    <h3>Register</h3>
+    <p>Enroll a new person by capturing their face and a name or ID.</p>
+  </a>
+  <a href="{{ url_for('attendance_page') }}" class="card action-card corner-frame">
+    <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+    <span class="eyebrow">03</span>
+    <h3>Logs</h3>
+    <p>Browse attendance by date and export a day to CSV.</p>
+  </a>
+</div>
+{% endblock %}

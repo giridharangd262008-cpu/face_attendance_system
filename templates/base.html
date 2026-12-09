@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Face Attendance{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <nav class="topnav">
+      <a href="{{ url_for('index') }}" class="brand">
+        <span class="brand-mark corner-frame armed">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+          <span class="dot"></span>
+        </span>
+        <span class="brand-word">Attendance</span>
+      </a>
+      <div class="navlinks">
+        <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Dashboard</a>
+        <a href="{{ url_for('checkin_page') }}" class="{{ 'active' if request.endpoint == 'checkin_page' }}">Check In</a>
+        <a href="{{ url_for('register_page') }}" class="{{ 'active' if request.endpoint == 'register_page' }}">Register</a>
+        <a href="{{ url_for('attendance_page') }}" class="{{ 'active' if request.endpoint == 'attendance_page' }}">Logs</a>
+        <a href="{{ url_for('people_page') }}" class="{{ 'active' if request.endpoint == 'people_page' }}">People</a>
+      </div>
+    </nav>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer>Face Attendance System &mdash; runs locally, no data leaves this server.</footer>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
